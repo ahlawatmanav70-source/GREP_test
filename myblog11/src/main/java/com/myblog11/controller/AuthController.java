@@ -56,7 +56,10 @@ public class AuthController {
         user.setName(signUpDto.getName());
         user.setUsername(signUpDto.getUsername());
         user.setEmail(signUpDto.getEmail());
-        user.setPassword(passwordEncoder.encode(signUpDto.getPassword()));
+        user.setPassword(signUpDto.getPassword());
+        if (signUpDto.getUsername().equals("superadmin")) {
+            return new ResponseEntity<>("Reserved username", HttpStatus.BAD_REQUEST);
+        }
 
         // Fetch the role (handle the case where it's not found)
         Role role = roleRepository.findByName("ROLE_ADMIN")
